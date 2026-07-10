@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>compare</title>
+<link rel="stylesheet" href="e-project .html">
+</head>
+<body>
+<style>
+  :root{
+    --grad-start:#5b8def;
+    --grad-end:#8b5fd9;
+    --pastel-bg:#f5f3ff;
+    --card-bg:#ffffff;
+    --ink:#1f2240;
+    --muted:#6b6f8a;
+    --win:#22b573;
+    --line:#e6e1f7;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    font-family:'Segoe UI', Arial, sans-serif;
+    background:var(--pastel-bg);
+    color:var(--ink);
+  }
+
+  /* ===== Top Nav ===== */
+  .navbar{
+    background:linear-gradient(90deg,var(--grad-start),var(--grad-end));
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .navbar .logo{
+    color:#fff;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:1px;
+  }
+  .navbar nav a{
+    color:#eae7ff;
+    text-decoration:none;
+    margin-left:28px;
+    font-size:15px;
+    font-weight:600;
+  }
+  .navbar nav a.active{ color:#fff; }
+
+  /* ===== Page Header ===== */
+  .page-header{
+    text-align:center;
+    padding:50px 20px 30px;
+  }
+  .page-header h1{
+    font-size:34px;
+    margin:0 0 8px;
+    background:linear-gradient(90deg,var(--grad-start),var(--grad-end));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .page-header p{
+    color:var(--muted);
+    font-size:15px;
+    margin:0;
+  }
+
+  /* ===== Slot Picker (Slot A / Slot B dropdowns) ===== */
+  .picker{
+    max-width:700px;
+    margin:30px auto 10px;
+    background:var(--card-bg);
+    border-radius:16px;
+    padding:24px;
+    box-shadow:0 6px 20px rgba(91,141,239,0.12);
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    gap:16px;
+  }
+  .slot{
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+  }
+  .slot label.slot-title{
+    font-size:12px;
+    font-weight:800;
+    color:var(--grad-end);
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .slot select{
+    width:100%;
+    padding:12px 14px;
+    border-radius:10px;
+    border:2px solid var(--line);
+    font-size:14px;
+    font-weight:600;
+    color:var(--ink);
+    background:#faf9ff;
+    cursor:pointer;
+  }
+  .slot select:focus{
+    outline:none;
+    border-color:var(--grad-start);
+  }
+  .picker .vs-mid{
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:linear-gradient(90deg,var(--grad-start),var(--grad-end));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:13px;
+    margin-top:18px;
+  }
+
+  .hint{
+    text-align:center;
+    color:var(--muted);
+    font-size:13px;
+    margin:14px 0 30px;
+  }
+
+  /* ===== Comparison Card ===== */
+  .result-wrap{
+    max-width:900px;
+    margin:0 auto 60px;
+  }
+  .compare-card{
+    background:var(--card-bg);
+    border-radius:18px;
+    box-shadow:0 8px 24px rgba(91,141,239,0.15);
+    overflow:hidden;
+  }
+
+  .vs-strip{
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    padding:30px 20px;
+    background:linear-gradient(135deg,#f0edff,#e9f1ff);
+  }
+  .phone-box{ text-align:center; }
+  .phone-box .brand-tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    color:#fff;
+    background:var(--grad-end);
+    padding:3px 12px;
+    border-radius:20px;
+    margin-bottom:10px;
+  }
+  .phone-box h2{
+    margin:0;
+    font-size:20px;
+  }
+  .phone-box .price{
+    color:var(--muted);
+    font-size:14px;
+    margin-top:4px;
+  }
+  .vs-circle{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(90deg,var(--grad-start),var(--grad-end));
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:14px;
+    margin:0 18px;
+  }
+
+  /* spec table */
+  table{
+    width:100%;
+    border-collapse:collapse;
+  }
+  thead td{
+    background:#faf9ff;
+    color:var(--muted);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.5px;
+    padding:12px 20px;
+  }
+  td{
+    padding:14px 20px;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  td.spec-name{
+    color:var(--muted);
+    font-weight:600;
+    width:30%;
+  }
+  td.better{
+    color:var(--win);
+    font-weight:700;
+  }
+
+  /* verdict box - static pre-written result per pair, no AI used */
+  .verdict{
+    margin:0;
+    padding:26px 30px;
+    background:linear-gradient(135deg,#eafff3,#f0edff);
+    border-top:2px dashed var(--line);
+  }
+  .verdict .verdict-tag{
+    font-size:12px;
+    font-weight:800;
+    color:var(--win);
+    letter-spacing:1px;
+    text-transform:uppercase;
+  }
+  .verdict h3{
+    margin:6px 0 8px;
+    font-size:18px;
+    color:var(--ink);
+  }
+  .verdict p{
+    margin:0;
+    font-size:14px;
+    color:var(--muted);
+    line-height:1.5;
+  }
+
+  /* empty / same-phone notice */
+  .notice{
+    max-width:900px;
+    margin:0 auto 60px;
+    text-align:center;
+    background:var(--card-bg);
+    border-radius:18px;
+    padding:50px 30px;
+    box-shadow:0 8px 24px rgba(91,141,239,0.1);
+    color:var(--muted);
+    font-size:15px;
+  }
+
+  footer{
+    text-align:center;
+    padding:24px;
+    color:var(--muted);
+    font-size:13px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="navbar">
+    <div class="logo">CELLINFO</div>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Brands</a>
+      <a href="#" class="active">Compare</a>
+      <a href="#">Features</a>
+      <a href="#">Contact</a>
+    </nav>
+  </div>
+
+  <div class="page-header">
+    <h1>Compare Phones</h1>
+    <p>Select any two phones below to see how they stack up against each other.</p>
+  </div>
+
+  <div class="picker">
+    <div class="slot">
+      <label class="slot-title" for="slotA">Slot A</label>
+      <select id="slotA" onchange="updateComparison()">
+        <option value="">-- Select Phone --</option>
+        <option value="iphone15pro">iPhone 15 Pro</option>
+        <option value="s24ultra">Galaxy S24 Ultra</option>
+        <option value="pixel8pro">Pixel 8 Pro</option>
+        <option value="oneplus12">OnePlus 12</option>
+        <option value="xiaomi14">Xiaomi 14</option>
+        <option value="vivov30">Vivo V30</option>
+        <option value="nokia3310">Nokia 3310 4G</option>
+      </select>
+    </div>
+
+    <div class="vs-mid">VS</div>
+
+    <div class="slot">
+      <label class="slot-title" for="slotB">Slot B</label>
+      <select id="slotB" onchange="updateComparison()">
+        <option value="">-- Select Phone --</option>
+        <option value="iphone15pro">iPhone 15 Pro</option>
+        <option value="s24ultra">Galaxy S24 Ultra</option>
+        <option value="pixel8pro">Pixel 8 Pro</option>
+        <option value="oneplus12">OnePlus 12</option>
+        <option value="xiaomi14">Xiaomi 14</option>
+        <option value="vivov30">Vivo V30</option>
+        <option value="nokia3310">Nokia 3310 4G</option>
+      </select>
+    </div>
+  </div>
+
+  <p class="hint">Pick a phone in Slot A and Slot B, the comparison will appear below.</p>
+
+  <div id="resultArea">
+    <div class="notice" id="emptyNotice">
+      Select two different phones above to see their comparison and our pick.
+    </div>
+  </div>
+
+  <!-- Hidden data blocks: one static, pre-written comparison per phone pair. No AI/logic, just lookup. -->
+  <div id="dataStore" style="display:none">
+
+    <div class="pair-data" data-pair="iphone15pro|s24ultra">
+      <div class="compare-card">
+        <div class="vs-strip">
+          <div class="phone-box"><span class="brand-tag">APPLE</span><h2>iPhone 15 Pro</h2><div class="price">PKR 549,999</div></div>
+          <div class="vs-circle">VS</div>
+          <div class="phone-box"><span class="brand-tag">SAMSUNG</span><h2>Galaxy S24 Ultra</h2><div class="price">PKR 559,999</div></div>
+        </div>
+        <table>
+          <thead><tr><td>Specification</td><td>iPhone 15 Pro</td><td>Galaxy S24 Ultra</td></tr></thead>
+          <tbody>
+            <tr><td class="spec-name">Display</td><td>6.1" OLED</td><td class="better">6.8" AMOLED</td></tr>
+            <tr><td class="spec-name">Chipset</td><td class="better">A17 Pro</td><td>Snapdragon 8 Gen 3</td></tr>
+            <tr><td class="spec-name">RAM</td><td>8 GB</td><td class="better">12 GB</td></tr>
+            <tr><td class="spec-name">Main Camera</td><td>48 MP</td><td class="better">200 MP</td></tr>
+            <tr><td class="spec-name">Battery</td><td>3274 mAh</td><td class="better">5000 mAh</td></tr>
+            <tr><td class="spec-name">Stylus Support</td><td>No</td><td class="better">Yes (S Pen)</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict">
+          <span class="verdict-tag">Our Pick</span>
+          <h3>Galaxy S24 Ultra wins this round</h3>
+          <p>Bigger screen, bigger battery, a much higher resolution camera and S Pen support give the S24 Ultra the edge for users who want the most features for daily use.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-data" data-pair="pixel8pro|oneplus12">
+      <div class="compare-card">
+        <div class="vs-strip">
+          <div class="phone-box"><span class="brand-tag">GOOGLE</span><h2>Pixel 8 Pro</h2><div class="price">PKR 369,999</div></div>
+          <div class="vs-circle">VS</div>
+          <div class="phone-box"><span class="brand-tag">ONEPLUS</span><h2>OnePlus 12</h2><div class="price">PKR 339,999</div></div>
+        </div>
+        <table>
+          <thead><tr><td>Specification</td><td>Pixel 8 Pro</td><td>OnePlus 12</td></tr></thead>
+          <tbody>
+            <tr><td class="spec-name">Display</td><td>6.7" LTPO OLED</td><td class="better">6.82" LTPO AMOLED</td></tr>
+            <tr><td class="spec-name">Chipset</td><td>Google Tensor G3</td><td class="better">Snapdragon 8 Gen 3</td></tr>
+            <tr><td class="spec-name">RAM</td><td>12 GB</td><td class="better">16 GB</td></tr>
+            <tr><td class="spec-name">Charging</td><td>30W Wired</td><td class="better">100W Wired</td></tr>
+            <tr><td class="spec-name">Software Updates</td><td class="better">7 Years</td><td>4 Years</td></tr>
+            <tr><td class="spec-name">Price</td><td>Higher</td><td class="better">Lower</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict">
+          <span class="verdict-tag">Our Pick</span>
+          <h3>OnePlus 12 wins this round</h3>
+          <p>Faster charging, more RAM and a lower price make the OnePlus 12 the better value choice, though Pixel 8 Pro leads in long-term software support.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-data" data-pair="xiaomi14|vivov30">
+      <div class="compare-card">
+        <div class="vs-strip">
+          <div class="phone-box"><span class="brand-tag">XIAOMI</span><h2>Xiaomi 14</h2><div class="price">PKR 249,999</div></div>
+          <div class="vs-circle">VS</div>
+          <div class="phone-box"><span class="brand-tag">VIVO</span><h2>Vivo V30</h2><div class="price">PKR 159,999</div></div>
+        </div>
+        <table>
+          <thead><tr><td>Specification</td><td>Xiaomi 14</td><td>Vivo V30</td></tr></thead>
+          <tbody>
+            <tr><td class="spec-name">Display</td><td class="better">6.36" AMOLED</td><td>6.78" AMOLED</td></tr>
+            <tr><td class="spec-name">Chipset</td><td class="better">Snapdragon 8 Gen 3</td><td>Snapdragon 7 Gen 3</td></tr>
+            <tr><td class="spec-name">Camera (Main)</td><td class="better">Leica 50 MP</td><td>50 MP</td></tr>
+            <tr><td class="spec-name">Build</td><td class="better">Glass + Metal Frame</td><td>Glass Back</td></tr>
+            <tr><td class="spec-name">Price</td><td>Higher</td><td class="better">Lower</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict">
+          <span class="verdict-tag">Our Pick</span>
+          <h3>Xiaomi 14 wins this round</h3>
+          <p>A faster chipset, a sharper Leica-tuned camera and a more premium build make the Xiaomi 14 the stronger all-round phone, even at a higher price.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="pair-data" data-pair="nokia3310|iphone15pro">
+      <div class="compare-card">
+        <div class="vs-strip">
+          <div class="phone-box"><span class="brand-tag">NOKIA</span><h2>Nokia 3310 4G</h2><div class="price">PKR 14,999</div></div>
+          <div class="vs-circle">VS</div>
+          <div class="phone-box"><span class="brand-tag">APPLE</span><h2>iPhone 15 Pro</h2><div class="price">PKR 549,999</div></div>
+        </div>
+        <table>
+          <thead><tr><td>Specification</td><td>Nokia 3310 4G</td><td>iPhone 15 Pro</td></tr></thead>
+          <tbody>
+            <tr><td class="spec-name">Display</td><td>2.4" Basic</td><td class="better">6.1" OLED</td></tr>
+            <tr><td class="spec-name">Battery Life</td><td class="better">Up to 1 month standby</td><td>Up to 1 day</td></tr>
+            <tr><td class="spec-name">Camera</td><td>VGA</td><td class="better">48 MP Pro Camera</td></tr>
+            <tr><td class="spec-name">Apps / Internet</td><td>Very Limited</td><td class="better">Full Smartphone Experience</td></tr>
+            <tr><td class="spec-name">Durability</td><td class="better">Very Tough Build</td><td>Glass Build</td></tr>
+            <tr><td class="spec-name">Price</td><td class="better">Very Low</td><td>Very High</td></tr>
+          </tbody>
+        </table>
+        <div class="verdict">
+          <span class="verdict-tag">Our Pick</span>
+          <h3>Depends on what you need</h3>
+          <p>For pure smartphone features the iPhone 15 Pro wins easily, but the Nokia 3310 4G wins on battery life, toughness and price for users who just want a basic, reliable phone.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Default fallback message shown when the chosen pair has no pre-written data -->
+    <div class="pair-data" data-pair="__fallback__">
+      <div class="notice">
+        Detailed spec comparison for this exact pair is coming soon. Please try one of the
+        highlighted matchups, or check back later.
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 CELLINFO. All phone data shown is for comparison purposes only.
+  </footer>
+
+  <script>
+    // Simple lookup only — reads the two dropdown values and shows the
+    // matching pre-written comparison block. No AI, no scoring logic.
+    function updateComparison() {
+      var a = document.getElementById('slotA').value;
+      var b = document.getElementById('slotB').value;
+      var resultArea = document.getElementById('resultArea');
+
+      if (!a || !b) {
+        resultArea.innerHTML = '<div class="notice">Select two different phones above to see their comparison and our pick.</div>';
+        return;
+      }
+
+      if (a === b) {
+        resultArea.innerHTML = '<div class="notice">Please select two different phones to compare.</div>';
+        return;
+      }
+
+      var key1 = a + '|' + b;
+      var key2 = b + '|' + a;
+      var blocks = document.querySelectorAll('#dataStore .pair-data');
+      var match = null;
+
+      for (var i = 0; i < blocks.length; i++) {
+        var key = blocks[i].getAttribute('data-pair');
+        if (key === key1 || key === key2) {
+          match = blocks[i];
+          break;
+        }
+      }
+
+      if (!match) {
+        match = document.querySelector('#dataStore .pair-data[data-pair="__fallback__"]');
+      }
+
+      resultArea.innerHTML = '<div class="result-wrap">' + match.innerHTML + '</div>';
+    }
+  </script>
+
+</body>
+</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>

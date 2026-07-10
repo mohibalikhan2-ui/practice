@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="E-home.html">
+<title>CELLINFO.COM</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:linear-gradient(90deg,#4facfe,#8e44ad);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+.hero{
+    height:650px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+
+    background:
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url("ChatGPT Image Jun 6, 2026, 07_10_59 PM.png");
+
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    color:white;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:25px;
+}
+
+.btn{
+    background:#3498db;
+    padding:12px 25px;
+    color:white;
+    text-decoration:none;
+    border-radius:30px;
+    margin:10px;
+}
+
+.brands{
+    padding:60px;
+    text-align:center;
+}
+
+.brands h2{
+    margin-bottom:30px;
+}
+
+.brand-container{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.brand{
+    background:white;
+    padding:20px 40px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    cursor:pointer;
+}
+
+.phones{
+    padding:60px;
+}
+
+.phones h2{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.phone-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    background:white;
+    width:300px;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 4px 12px rgba(0,0,0,.1);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:10px;
+}
+
+.card-content p{
+    color:#555;
+}
+
+.compare{
+    padding:60px;
+    text-align:center;
+    background:white;
+}
+
+.compare select{
+    padding:10px;
+    margin:10px;
+}
+
+.compare button{
+    padding:10px 25px;
+    background:#8e44ad;
+    color:white;
+    border:none;
+    border-radius:5px;
+}
+
+.contact{
+    padding:60px;
+    text-align:center;
+}
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:35px;
+    font-weight:bold;
+    color:white;
+}
+
+
+.logo img{
+    width:200px;
+    height:auto;
+    display:block;
+}
+.about-mobile{
+    width:90%;
+    margin:80px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:60px;
+}
+
+.about-image{
+    width:50%;
+}
+
+.about-image img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.about-content{
+    width:50%;
+}
+
+.about-content span{
+    color:#4facfe;
+    font-size:15px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.about-content h2{
+    font-size:50px;
+    margin:15px 0 25px;
+    color:#222;
+}
+
+.about-content p{
+    color:#666;
+    font-size:18px;
+    line-height:30px;
+    margin-bottom:20px;
+}
+
+.feature-points{
+    margin-top:30px;
+}
+
+.point{
+    background:white;
+    padding:18px 20px;
+    margin-bottom:15px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.point:hover{
+    transform:translateY(-3px);
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+    <img src="lgog.png" alt="">
+</div>
+
+<nav>
+<ul>
+<li><a href="E-home.html">Home</a></li>
+<li><a href="E-brands.html">Brands</a></li>
+<li><a href="E-compare.html">Compare</a></li>
+<li><a href="E-features.html">Features</a></li>
+<li><a href="E-contact.html">Contact</a></li>
+</ul>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Find Your Perfect Smartphone</h1>
+<p>Compare Prices, Features & Specifications</p>
+
+<div>
+<a href="E-brands.html" class="btn">Explore Phones</a>
+<a href="E-compare.html" class="btn">Compare Now</a>
+</div>
+</section>
+
+<!-- carousal -->
+
+<div id="carouselExample" class="carousel slide">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="ChatGPT Image Jun 5, 2026, 06_03_34 PM.png" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="ChatGPT Image Jun 5, 2026, 05_33_18 PM.png" class="d-block w-100" alt="...">
+    </div>
+    <div class="carousel-item">
+      <img src="ChatGPT Image Jun 5, 2026, 06_12_07 PM.png" class="d-block w-100" alt="...">
+    </div>
+     <div class="carousel-item">
+      <img src="ChatGPT Image Jun 5, 2026, 06_10_27 PM.png" class="d-block w-100" alt="...">
+    </div>
+     <div class="carousel-item">
+      <img src="ChatGPT Image Jun 5, 2026, 06_06_32 PM.png" class="d-block w-100" alt="...">
+    </div>
+  </div>
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+<!-- carousel end  -->
+
+<section class="brands">
+<h2>Popular Brands</h2>
+
+<div class="brand-container">
+<div class="brand">Nokia</div>
+<div class="brand">Samsung</div>
+<div class="brand">Apple</div>
+<div class="brand">Oppo</div>
+<div class="brand">Vivo</div>
+</div>
+</section>
+
+<section class="phones">
+<h2>Featured Phones</h2>
+
+<div class="phone-container">
+
+<div class="card">
+<img src="ChatGPT Image Jun 10, 2026, 05_57_21 PM.png">
+<div class="card-content">
+<h3>Samsung Galaxy S26 ultra</h3>
+<p>200MP Camera | 5500mAh Battery</p>
+
+</div>
+</div>
+
+<div class="card">
+<img src="ChatGPT Image Jun 10, 2026, 05_52_16 PM.png">
+<div class="card-content">
+<h3>iPhone 17 pro max</h3>
+<p>A19 Chip | Advanced Camera</p>
+</div>
+</div>
+
+<div class="card">
+<img src="ChatGPT Image Jun 10, 2026, 06_03_06 PM.png">
+<div class="card-content">
+<h3>google pixel pro</h3>
+<p>5100mAh Battery |Premium Camera System</p>
+</div>
+</div>
+
+<div class="card">
+<img src="ChatGPT Image Jun 10, 2026, 06_27_15 PM.png">
+<div class="card-content">
+<h3>OnePlus 14 Pro</h3>
+<p>5400mAh Battery |Premium flagship-level</p>
+</div>
+</div>
+
+</div>
+</section>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* ABOUT SECTION */
+
+.about-mobile{
+    width:90%;
+    margin:80px auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:150px;
+}
+
+.about-image{
+    width:50%;
+}
+
+.about-image img{
+    width:100%;
+    height:700px;
+    object-fit:contain;
+    border-radius:20px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.15);
+}
+
+.about-content{
+    width:50%;
+}
+
+.about-content span{
+    color:#4facfe;
+    font-size:13px;
+    font-weight:bold;
+    letter-spacing:2px;
+}
+
+.about-content h2{
+    font-size:50px;
+    margin:15px 0 25px;
+    color:#222;
+}
+
+.about-content p{
+    color:#666;
+    font-size:18px;
+    line-height:30px;
+    margin-bottom:20px;
+}
+
+.feature-points{
+    margin-top:40px;
+}
+
+.point{
+    background:white;
+    padding:18px 20px;
+    margin-bottom:15px;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:bold;
+    box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.point:hover{
+    transform:translateY(-3px);
+    transition:0.3s;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.about-mobile{
+    flex-direction:column;
+}
+
+.about-image,
+.about-content{
+    width:100%;
+}
+
+.about-content h2{
+    font-size:35px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="about-mobile">
+
+    <div class="about-image">
+        <img src="ChatGPT Image Jun 12, 2026, 06_22_56 PM.png" alt="Smartphone">
+    </div>
+
+    <div class="about-content">
+
+        <span>WHY CELLINFO?</span>
+
+        <h2>The World of Smartphones</h2>
+
+        <p>
+            CELLINFO.COM provides complete information about smartphones
+            from top brands including Samsung, Apple, Nokia, Xiaomi and more.
+        </p>
+
+        <p>
+            Compare specifications, camera quality, battery performance,
+            display technology and latest pricing details all in one place.
+        </p>
+
+        <div class="feature-points">
+
+            <div class="point"> Latest Smartphone Models</div>
+
+            <div class="point"> Detailed Specifications</div>
+
+            <div class="point"> Camera Comparison</div>
+
+            <div class="point"> Battery Information</div>
+
+            <div class="point"> 5G & Connectivity Features</div>
+
+            <div class="point"> Storage & Performance Details</div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</body>
+</html>
+
+</section>
+<!-- contact us  -->
+<section class="contact">
+<h2>Contact Us</h2>
+
+<p>A-65, ACME Co., Street No 12, New York</p>
+<p>+001-28272300, 2466, 2469</p>
+<p>webmaster@cellinfo.com</p>
+</section>
+
+<footer>
+2026 CELLINFO.COM | All Rights Reserved
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>

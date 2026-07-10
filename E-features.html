@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="Description" content="Enter your description here"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link rel="stylesheet" href="assets/css/style.css">
+<title>FEATURES</title>
+</head>
+<body>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f4f6f9;
+}
+
+/* HEADER */
+
+header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background:linear-gradient(90deg,#4facfe,#8e44ad);
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.logo img{
+    width:80px;
+}
+
+.logo h2{
+    color:white;
+    font-size:30px;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:.3s;
+}
+
+nav ul li a:hover{
+    color:#ddd;
+}
+
+/* HERO */
+
+.hero{
+    height:750px;
+    background:
+    linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("ChatGPT Image Jun 9, 2026, 06_18_19 PM.png");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+    color:white;
+}
+
+.hero h1{
+    font-size:60px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    width:65%;
+    font-size:20px;
+    line-height:1.7;
+}
+
+/* STATS */
+
+.stats{
+    width:90%;
+    margin:50px auto;
+    display:flex;
+    justify-content:space-around;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.stat-box{
+    background:white;
+    padding:25px;
+    width:250px;
+    border-radius:15px;
+    box-shadow:0 5px 15px rgba(0,0,0,.1);
+    text-align:center;
+}
+
+.stat-box h2{
+    color:#4facfe;
+    font-size:40px;
+}
+
+.stat-box p{
+    margin-top:10px;
+}
+
+/* FEATURES */
+
+.features{
+    width:90%;
+    margin:50px auto;
+    text-align:center;
+}
+
+.features h2{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.features p{
+    color:#666;
+}
+
+.feature-container{
+    margin-top:40px;
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:25px;
+}
+
+.feature-card{
+    background:white;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+    text-align:left;
+}
+
+.feature-card:hover{
+    transform:translateY(-8px);
+}
+
+.feature-card h3{
+    color:#4facfe;
+    margin-bottom:15px;
+}
+
+.feature-card p{
+    line-height:1.8;
+}
+
+/* WHY SECTION */
+
+.why-features{
+    width:80%;
+    margin:70px auto;
+    background:white;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+.why-features h2{
+    margin-bottom:20px;
+    color:#333;
+}
+
+.why-features p{
+    color:#666;
+    line-height:1.8;
+}
+
+/* FOOTER */
+
+footer{
+    background:#222;
+    color:white;
+    text-align:center;
+    padding:20px;
+    margin-top:50px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+
+    <div class="logo">
+        <img src="logo.png" alt="Logo">
+        <h2>CELLINFO.COM</h2>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="brands.html">Brands</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="comparison.html">Compare</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+</header>
+
+<section class="hero">
+
+    <h1>Mobile Phone Features</h1>
+
+    <p>
+        Discover the latest smartphone technologies and explore the
+        features that make modern mobile phones smarter, faster,
+        and more powerful than ever before.
+    </p>
+
+</section>
+
+<section class="stats">
+
+    <div class="stat-box">
+        <h2>50+</h2>
+        <p>Mobile Models</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>5</h2>
+        <p>Popular Brands</p>
+    </div>
+
+    <div class="stat-box">
+        <h2>100+</h2>
+        <p>Feature Comparisons</p>
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>Key Smartphone Features</h2>
+
+    <p>
+        Learn about the most important technologies available in
+        today's smartphones.
+    </p>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <h3>📷 Camera Technology</h3>
+            <p>
+                Modern smartphones offer high-resolution cameras,
+                AI photography, portrait mode and 4K video recording.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🔋 Battery & Charging</h3>
+            <p>
+                Long-lasting batteries and fast charging technologies
+                keep your device powered throughout the day.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>📱 Display Quality</h3>
+            <p>
+                AMOLED and OLED displays provide vibrant colors,
+                deep contrast and smooth visual experiences.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>⚡ Performance</h3>
+            <p>
+                Powerful processors ensure smooth gaming,
+                multitasking and everyday performance.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>💾 Storage Capacity</h3>
+            <p>
+                Large storage options allow users to save photos,
+                videos, apps and important documents.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <h3>🌐 Connectivity</h3>
+            <p>
+                5G, Wi-Fi, Bluetooth and GPS provide faster
+                communication and internet access.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="why-features">
+
+    <h2>Why Smartphone Features Matter?</h2>
+
+    <p>
+        Understanding smartphone features helps users compare devices,
+        identify their needs and choose the right mobile phone according
+        to their budget and lifestyle. CELLINFO.COM provides detailed
+        information to help customers make informed decisions.
+    </p>
+
+</section>
+
+<footer>
+    © 2026 CELLINFO.COM | All Rights Reserved
+</footer>
+
+</body>
+</html>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.9.2/umd/popper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/5.1.0/js/bootstrap.min.js"></script>
+</body>
+</html>
